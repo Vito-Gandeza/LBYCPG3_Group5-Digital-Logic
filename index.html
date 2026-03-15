@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logic Circuits & Design | Interactive Learning</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-dark text-light d-flex flex-column min-vh-100">
+
+    <!-- Background Effects -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- Navigation Bar (Simplified, Flat) -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center gap-2 nav-btn" href="#" data-target="home">
+                <i class="bi bi-cpu fs-3 text-primary"></i>
+                <span>Logic<span class="text-primary">Design</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link active nav-btn" href="#" data-target="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="logic-gates">Logic Gates</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="truth-tables">Truth Tables</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="boolean-algebra">Boolean Algebra</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="karnaugh-maps">Karnaugh Maps</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="number-systems">Number Systems</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="interactive-tools">Interactive Tools</a></li>
+                    <li class="nav-item"><a class="nav-link nav-btn" href="#" data-target="about">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container content-wrapper flex-grow-1" style="padding-top: 100px;">
+        
+        <!-- Home / Centered Hero & Topics Grid -->
+        <section id="home" class="page-section active-section fade-in pb-5">
+            <!-- Centered Hero -->
+            <div class="text-center max-w-7xl mx-auto py-5">
+                <div class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-2 mb-4 animated-badge">
+                    <i class="bi bi-sparkles me-2"></i> Logic Circuits & Design
+                </div>
+                <h1 class="display-3 fw-bold mb-4 hero-title">
+                    Master <span class="text-gradient">Digital Logic</span>
+                </h1>
+                <p class="lead text-secondary mb-5 mx-auto" style="max-width: 700px;">
+                    A breathtaking, interactive journey through number systems, boolean algebra, logic gates, and Karnaugh maps. Visualize, simulate, and understand the building blocks of modern computing.
+                </p>
+                <button class="btn btn-primary btn-lg custom-btn-primary px-5 py-3 nav-btn shadow-lg" data-target="logic-gates">
+                    Start Learning <i class="bi bi-rocket-takeoff ms-2"></i>
+                </button>
+            </div>
+
+            <!-- Topics Grid (3-column) -->
+            <div class="row g-4 mt-2">
+                <!-- Topic 1 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <h4 class="fw-bold text-light mb-3"><i class="bi bi-diagram-2 text-primary me-2"></i>Logic Gates</h4>
+                        <p class="text-secondary flex-grow-1">Learn about AND, OR, NOT, NAND, NOR, XOR, and XNOR gates. The physical building blocks of digital circuits.</p>
+                        <button class="btn btn-outline-light mt-3 custom-btn-outline nav-btn align-self-start" data-target="logic-gates">Learn More</button>
+                    </div>
+                </div>
+                <!-- Topic 2 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <h4 class="fw-bold text-light mb-3"><i class="bi bi-table text-primary me-2"></i>Truth Tables</h4>
+                        <p class="text-secondary flex-grow-1">Understand how to map inputs to outputs. Generate and analyze truth tables for complex logic expressions.</p>
+                        <button class="btn btn-outline-light mt-3 custom-btn-outline nav-btn align-self-start" data-target="truth-tables">Learn More</button>
+                    </div>
+                </div>
+                <!-- Topic 3 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <h4 class="fw-bold text-light mb-3"><i class="bi bi-calculator text-primary me-2"></i>Boolean Algebra</h4>
+                        <p class="text-secondary flex-grow-1">Master the mathematics of digital logic. Simplify expressions using theorems like DeMorgan's laws.</p>
+                        <button class="btn btn-outline-light mt-3 custom-btn-outline nav-btn align-self-start" data-target="boolean-algebra">Learn More</button>
+                    </div>
+                </div>
+                <!-- Topic 4 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <h4 class="fw-bold text-light mb-3"><i class="bi bi-grid-3x3 text-primary me-2"></i>Karnaugh Maps</h4>
+                        <p class="text-secondary flex-grow-1">Visually minimize boolean expressions. Group 1s in powers of 2 to find the simplest logic circuit.</p>
+                        <button class="btn btn-outline-light mt-3 custom-btn-outline nav-btn align-self-start" data-target="karnaugh-maps">Learn More</button>
+                    </div>
+                </div>
+                <!-- Topic 5 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <h4 class="fw-bold text-light mb-3"><i class="bi bi-123 text-primary me-2"></i>Number Systems</h4>
+                        <p class="text-secondary flex-grow-1">Convert seamlessly between Decimal, Binary, Hexadecimal, and Octal formats.</p>
+                        <button class="btn btn-outline-light mt-3 custom-btn-outline nav-btn align-self-start" data-target="number-systems">Learn More</button>
+                    </div>
+                </div>
+                <!-- Topic 6 -->
+                <div class="col-md-6 col-lg-4">
+                    <div class="glass-card p-4 h-100 d-flex flex-column">
+                        <h4 class="fw-bold text-light mb-3"><i class="bi bi-tools text-primary me-2"></i>Interactive Tools</h4>
+                        <p class="text-secondary flex-grow-1">Access our advanced embedded circuit simulator and calculators to practice what you've learned.</p>
+                        <button class="btn btn-outline-light mt-3 custom-btn-outline nav-btn align-self-start" data-target="interactive-tools">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Topic Sections -->
+        
+        <!-- Logic Gates -->
+        <section id="logic-gates" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Topic: <span class="text-gradient">Logic Gates</span></h2>
+                </div>
+                
+                <div class="row g-5 mb-5">
+                    <!-- Left Column -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="glass-card p-4 border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Understanding Basic Gates</div>
+                            <p class="text-secondary text-sm">Logic gates are the fundamental building blocks of digital circuits. They take one or more binary inputs (0s and 1s) and produce a single binary output based on a specific logical rule.</p>
+                            <ul class="text-secondary text-sm mb-0 mt-3">
+                                <li class="mb-2"><strong class="text-light">AND Gate:</strong> Output is 1 only if all inputs are 1.</li>
+                                <li class="mb-2"><strong class="text-light">OR Gate:</strong> Output is 1 if at least one input is 1.</li>
+                                <li><strong class="text-light">NOT Gate (Inverter):</strong> Output is the opposite of the input.</li>
+                            </ul>
+                        </div>
+                        <div class="glass-card p-4 border border-secondary border-opacity-50 flex-grow-1">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Circuit Symbols</div>
+                            <div class="border border-secondary border-opacity-50 border-dashed p-5 text-center text-secondary h-75 d-flex align-items-center justify-content-center rounded">
+                                <div>
+                                    <i class="bi bi-diagram-3 display-1 text-primary opacity-50 mb-3 d-block"></i>
+                                    <p class="mb-0">[Circuit Symbol Diagrams Placeholder]</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="glass-card p-4 border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Key Expressions</div>
+                            <div class="d-flex flex-column gap-3 mt-2">
+                                <div class="glass-card p-3 border border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                                    <span class="text-light fw-bold">AND Expression</span>
+                                    <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">Y = A · B</span>
+                                </div>
+                                <div class="glass-card p-3 border border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                                    <span class="text-light fw-bold">OR Expression</span>
+                                    <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">Y = A + B</span>
+                                </div>
+                                <div class="glass-card p-3 border border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                                    <span class="text-light fw-bold">NOT Expression</span>
+                                    <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">Y = A'</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Truth Tables</div>
+                            <div class="row g-3 mt-2">
+                                <div class="col-sm-6">
+                                    <h6 class="text-center text-light">AND Gate</h6>
+                                    <table class="table table-sm table-dark table-bordered border-secondary font-monospace text-center mb-0">
+                                        <tr class="text-primary"><th>A</th><th>B</th><th>Y</th></tr>
+                                        <tr><td>0</td><td>0</td><td>0</td></tr>
+                                        <tr><td>0</td><td>1</td><td>0</td></tr>
+                                        <tr><td>1</td><td>0</td><td>0</td></tr>
+                                        <tr><td>1</td><td>1</td><td class="text-success fw-bold">1</td></tr>
+                                    </table>
+                                </div>
+                                <div class="col-sm-6">
+                                    <h6 class="text-center text-light">OR Gate</h6>
+                                    <table class="table table-sm table-dark table-bordered border-secondary font-monospace text-center mb-0">
+                                        <tr class="text-primary"><th>A</th><th>B</th><th>Y</th></tr>
+                                        <tr><td>0</td><td>0</td><td>0</td></tr>
+                                        <tr><td>0</td><td>1</td><td class="text-success fw-bold">1</td></tr>
+                                        <tr><td>1</td><td>0</td><td class="text-success fw-bold">1</td></tr>
+                                        <tr><td>1</td><td>1</td><td class="text-success fw-bold">1</td></tr>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 text-center border border-primary border-opacity-50">
+                    <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Try Interactive Tool</div>
+                    <h4 class="text-light mb-3 mt-2">Logic Gate Simulator</h4>
+                    <button class="btn btn-outline-light btn-lg custom-btn-outline px-5 py-2 nav-btn" data-target="tools-circuit-simulator">Go to Simulator <i class="bi bi-arrow-right ms-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Karnaugh Maps -->
+        <section id="karnaugh-maps" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Topic: <span class="text-gradient">Karnaugh Maps</span></h2>
+                </div>
+                
+                <div class="row g-5 mb-5">
+                    <!-- Left Column -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="glass-card p-4 border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">What is a K-Map?</div>
+                            <p class="text-secondary text-sm mt-2">A Karnaugh Map is a visual method used to minimize Boolean expressions without directly applying Boolean algebra theorems. It transfers truth table values onto a grid where adjacent cells represent inputs that differ by only one variable.</p>
+                        </div>
+                        <div class="glass-card p-4 border border-secondary border-opacity-50 flex-grow-1">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Grouping Rules</div>
+                            <p class="text-secondary text-sm mt-2 mb-3">The goal is to group adjacent 1s to simplify the expression. Group sizes must be powers of 2.</p>
+                            <ul class="text-secondary text-sm mb-0 mt-3">
+                                <li class="mb-2"><strong class="text-light">Pairs (Group of 2):</strong> Eliminates 1 variable.</li>
+                                <li class="mb-2"><strong class="text-light">Quads (Group of 4):</strong> Eliminates 2 variables.</li>
+                                <li class="mb-2"><strong class="text-light">Octets (Group of 8):</strong> Eliminates 3 variables.</li>
+                                <li><strong class="text-light">Wrap-around:</strong> Edges of the map are considered adjacent (top to bottom, left to right).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="glass-card p-4 border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Key Concept: Gray Code</div>
+                            <p class="text-secondary text-sm mt-2 mb-0">Adjacent cells in a K-Map must differ by only one variable. This is why the axes use Gray Code (00, 01, 11, 10) instead of the standard binary sequence (00, 01, 10, 11).</p>
+                        </div>
+                        <div class="glass-card p-4 border border-secondary border-opacity-50 text-center flex-grow-1">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-4">2-Variable K-Map Example</div>
+                            <div class="d-flex justify-content-center align-items-center mt-4">
+                                <table class="table table-dark table-bordered border-secondary font-monospace mx-auto mb-0" style="width: 250px;">
+                                    <tr class="table-active text-primary">
+                                        <th class="border-0"></th>
+                                        <th colspan="2" class="text-center border-secondary">B</th>
+                                    </tr>
+                                    <tr class="table-active text-primary">
+                                        <th class="align-middle border-secondary">A</th>
+                                        <th class="text-center border-secondary">0</th>
+                                        <th class="text-center border-secondary">1</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="table-active text-primary text-center align-middle border-secondary">0</th>
+                                        <td class="text-center p-3 fs-5 border-secondary text-secondary">0</td>
+                                        <td class="bg-primary bg-opacity-25 text-center p-3 fs-5 border-secondary text-light fw-bold">1</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="table-active text-primary text-center align-middle border-secondary">1</th>
+                                        <td class="text-center p-3 fs-5 border-secondary text-secondary">0</td>
+                                        <td class="bg-primary bg-opacity-25 text-center p-3 fs-5 border-secondary text-light fw-bold">1</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 text-center border border-primary border-opacity-50">
+                    <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Try Interactive Tool</div>
+                    <h4 class="text-light mb-3 mt-2">K-Map Visualizer</h4>
+                    <button class="btn btn-outline-light btn-lg custom-btn-outline px-5 py-2 nav-btn" data-target="tools-kmap-visualizer">Go to Visualizer <i class="bi bi-arrow-right ms-2"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Tools Index -->
+        <section id="interactive-tools" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Interactive Tools</h2>
+                </div>
+                
+                <div class="row g-4">
+                    <!-- Tool 1 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column border border-primary border-opacity-25">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3 align-self-start">Binary Calculator</div>
+                            <p class="text-secondary text-sm flex-grow-1 mt-2 mb-4">Perform addition, subtraction, multiplication, and bitwise operations on binary numbers.</p>
+                            <button class="btn btn-outline-primary custom-btn-outline w-100 nav-btn py-2" data-target="tools-binary-calculator">Open Tool</button>
+                        </div>
+                    </div>
+                    <!-- Tool 2 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column border border-secondary border-opacity-25">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3 align-self-start">Number System Converter</div>
+                            <p class="text-secondary text-sm flex-grow-1 mt-2 mb-4">Instantly convert values between Decimal, Binary, Hexadecimal, and Octal bases.</p>
+                            <button class="btn btn-outline-primary custom-btn-outline w-100 nav-btn py-2" data-target="number-systems">Open Tool</button>
+                        </div>
+                    </div>
+                    <!-- Tool 3 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3 align-self-start">Truth Table Generator</div>
+                            <p class="text-secondary text-sm flex-grow-1 mt-2 mb-4">Automatically generate truth tables from complex Boolean expressions. (Coming Soon)</p>
+                            <button class="btn btn-outline-secondary custom-btn-outline w-100 nav-btn py-2 disabled">Coming Soon</button>
+                        </div>
+                    </div>
+                    <!-- Tool 4 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3 align-self-start">Boolean Expr. Calculator</div>
+                            <p class="text-secondary text-sm flex-grow-1 mt-2 mb-4">Simplify and evaluate Boolean algebra expressions step-by-step. (Coming Soon)</p>
+                            <button class="btn btn-outline-secondary custom-btn-outline w-100 nav-btn py-2 disabled">Coming Soon</button>
+                        </div>
+                    </div>
+                    <!-- Tool 5 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column border border-primary border-opacity-25">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3 align-self-start">K-Map Visualizer</div>
+                            <p class="text-secondary text-sm flex-grow-1 mt-2 mb-4">Interactive tool to solve and group up to 4-variable Karnaugh Maps.</p>
+                            <button class="btn btn-outline-primary custom-btn-outline w-100 nav-btn py-2" data-target="tools-kmap-visualizer">Open Tool</button>
+                        </div>
+                    </div>
+                    <!-- Tool 6 -->
+                    <div class="col-md-6 col-lg-4">
+                        <div class="glass-card p-4 h-100 d-flex flex-column border border-primary border-opacity-25">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3 align-self-start">Logic Circuit Simulator</div>
+                            <p class="text-secondary text-sm flex-grow-1 mt-2 mb-4">Advanced embedded Falstad simulator to build and test complex circuits.</p>
+                            <button class="btn btn-outline-primary custom-btn-outline w-100 nav-btn py-2" data-target="tools-circuit-simulator">Open Tool</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Binary Calculator Tool Page -->
+        <section id="tools-binary-calculator" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5 mx-auto" style="max-width: 900px;">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Binary Calculator</h2>
+                </div>
+                
+                <div class="glass-card p-4 mb-4 border border-secondary border-opacity-50">
+                    <div class="row g-4">
+                        <div class="col-md-12">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-2">Input A (Binary):</div>
+                            <input type="text" id="calc-input-a" class="form-control form-control-lg bg-dark text-light border-secondary font-monospace" placeholder="Enter binary number (e.g., 1010)">
+                        </div>
+                        <div class="col-md-12">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-2">Input B (Binary):</div>
+                            <input type="text" id="calc-input-b" class="form-control form-control-lg bg-dark text-light border-secondary font-monospace" placeholder="Enter binary number (e.g., 0110)">
+                        </div>
+                        <div class="col-md-12">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-2">Operation:</div>
+                            <select id="calc-operation" class="form-select form-select-lg bg-dark text-light border-secondary font-monospace">
+                                <option value="ADD">ADD (+)</option>
+                                <option value="SUBTRACT">SUBTRACT (-)</option>
+                                <option value="MULTIPLY">MULTIPLY (×)</option>
+                                <option value="AND">AND (Bitwise &amp;)</option>
+                                <option value="OR">OR (Bitwise |)</option>
+                                <option value="XOR">XOR (Bitwise ^)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 text-center mt-4">
+                            <button id="calc-btn" class="btn btn-primary btn-lg custom-btn-primary px-5 py-3 w-50">Calculate</button>
+                        </div>
+                        <div class="col-md-12 mt-4">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-2">Result:</div>
+                            <div id="calc-result" class="glass-card p-4 font-monospace fs-4 text-light border border-secondary border-opacity-50 bg-dark bg-opacity-50">
+                                Result will display here
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 border border-secondary border-opacity-50 mb-5">
+                    <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Explanation of Result:</div>
+                    <div id="calc-explanation" class="text-secondary mt-2 font-monospace whitespace-pre-line" style="white-space: pre-line;">
+                        Step-by-step explanation will appear here after calculation
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button class="btn btn-outline-light nav-btn custom-btn-outline" data-target="interactive-tools"><i class="bi bi-arrow-left me-2"></i>Back to Interactive Tools</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool: K-Map Visualizer (Moved to its own page) -->
+        <section id="tools-kmap-visualizer" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5 mx-auto">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">K-Map Visualizer</h2>
+                </div>
+                <p class="text-secondary lead mb-4">Use this advanced embedded tool to solve up to 4-variable Karnaugh Maps interactively.</p>
+                <div class="glass-card p-2 rounded overflow-hidden mb-5" style="height: 600px; background: rgba(255,255,255,0.95);">
+                    <iframe src="https://www.charlie-coleman.com/experiments/kmap/" width="100%" height="100%" frameborder="0"></iframe>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline-light nav-btn custom-btn-outline" data-target="interactive-tools"><i class="bi bi-arrow-left me-2"></i>Back to Interactive Tools</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tool: Circuit Simulator (Moved to its own page) -->
+        <section id="tools-circuit-simulator" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5 mx-auto">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Logic Circuit Simulator</h2>
+                </div>
+                <p class="text-secondary lead mb-4">Build and simulate complex circuits using the advanced embedded Falstad simulator below.</p>
+                <div class="glass-card p-1 rounded overflow-hidden mb-5" style="height: 600px;">
+                    <iframe src="https://www.falstad.com/circuit/circuitjs.html" width="100%" height="100%" frameborder="0" style="background: white;"></iframe>
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-outline-light nav-btn custom-btn-outline" data-target="interactive-tools"><i class="bi bi-arrow-left me-2"></i>Back to Interactive Tools</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Number Systems -->
+        <section id="number-systems" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Topic: <span class="text-gradient">Number Systems</span></h2>
+                </div>
+                <div class="row mb-5">
+                    <div class="col-md-6">
+                        <p class="text-secondary lead">In digital systems, information is represented using different number bases. The most common are Decimal (Base 10), Binary (Base 2), Octal (Base 8), and Hexadecimal (Base 16).</p>
+                        <ul class="list-group list-group-flush bg-transparent">
+                            <li class="list-group-item bg-transparent text-light border-secondary"><strong class="text-primary">Binary:</strong> Uses only 0 and 1. Fundamental language of computers.</li>
+                            <li class="list-group-item bg-transparent text-light border-secondary"><strong class="text-primary">Hexadecimal:</strong> Uses 0-9 and A-F. Often used to compactly represent binary data.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="table-responsive mt-3 mt-md-0">
+                            <table class="table table-dark table-hover table-bordered border-secondary font-monospace">
+                                <thead>
+                                    <tr class="table-active text-center text-primary">
+                                        <th>Decimal</th><th>Binary</th><th>Hex</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-center text-secondary">
+                                    <tr><td>0</td><td>0000</td><td>0</td></tr>
+                                    <tr><td>5</td><td>0101</td><td>5</td></tr>
+                                    <tr><td>10</td><td>1010</td><td>A</td></tr>
+                                    <tr><td>15</td><td>1111</td><td>F</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-4 border border-secondary border-opacity-50">
+                    <h3 class="fw-bold text-light mb-4">Interactive Converter</h3>
+                    <p class="text-secondary mb-4">Type a number into any field to instantly convert it to the other bases.</p>
+                    <div class="row g-4 mx-auto" style="max-width: 800px;">
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label text-primary fw-bold">Decimal (Base 10)</label>
+                                <input type="text" class="form-control form-control-lg bg-dark text-light border-secondary num-input" id="dec-input" placeholder="e.g. 255">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label text-primary fw-bold">Binary (Base 2)</label>
+                                <input type="text" class="form-control form-control-lg bg-dark text-light border-secondary num-input font-monospace" id="bin-input" placeholder="e.g. 11111111">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-3">
+                                <label class="form-label text-primary fw-bold">Hexadecimal (Base 16)</label>
+                                <input type="text" class="form-control form-control-lg bg-dark text-light border-secondary num-input font-monospace" id="hex-input" placeholder="e.g. FF">
+                            </div>
+                            <div class="form-group mb-3">
+                                <label class="form-label text-primary fw-bold">Octal (Base 8)</label>
+                                <input type="text" class="form-control form-control-lg bg-dark text-light border-secondary num-input font-monospace" id="oct-input" placeholder="e.g. 377">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Boolean Algebra -->
+        <section id="boolean-algebra" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Topic: <span class="text-gradient">Boolean Algebra</span></h2>
+                </div>
+                
+                <div class="row g-5 mb-5">
+                    <!-- Left Column -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="glass-card p-4 border border-secondary border-opacity-50 h-100">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-4">Laws of Boolean Algebra</div>
+                            
+                            <ul class="list-unstyled text-secondary text-sm mb-0 d-flex flex-column gap-3">
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Identity Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">A + 0 = A</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · 1 = A</span></div>
+                                    </div>
+                                    Performing an OR operation with 0, or an AND operation with 1, results in the original variable.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Null Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">A + 1 = 1</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · 0 = 0</span></div>
+                                    </div>
+                                    Performing an OR operation with 1 always results in 1. Performing an AND operation with 0 always results in 0.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Idempotent Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">A + A = A</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · A = A</span></div>
+                                    </div>
+                                    Applying an OR or an AND operation to a variable and itself results in the original variable.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Inverse Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">A + A' = 1</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · A' = 0</span></div>
+                                    </div>
+                                    Combining a variable with its complement yields 1 for an OR operation, and 0 for an AND operation.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Commutative Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">A + B = B + A</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · B = B · A</span></div>
+                                    </div>
+                                    The order in which variables are combined using OR or AND operations does not affect the final outcome.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Associative Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A + (B + C) = (A + B) + C</span></div>
+                                    </div>
+                                    When applying the same operation (all ORs or all ANDs) to multiple variables, the grouping order does not matter.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Distributive Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · (B + C) = A·B + A·C</span></div>
+                                    </div>
+                                    An operation can be distributed over a grouped expression, similar to the distributive property in basic algebra.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">Absorption Law</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">A + A·B = A</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">A · (A + B) = A</span></div>
+                                    </div>
+                                    A term that is logically redundant can be absorbed by a simpler term, reducing the overall expression.
+                                </li>
+                                <li>
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <strong class="text-light">De Morgan's Theorem</strong>
+                                        <div><span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace me-1">(A + B)' = A' · B'</span> <span class="badge bg-primary bg-opacity-25 border border-primary text-primary fs-6 font-monospace">(A · B)' = A' + B'</span></div>
+                                    </div>
+                                    The complement of a logical sum is the product of the complements, and the complement of a logical product is the sum of the complements.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="col-lg-6 d-flex flex-column gap-4">
+                        <div class="glass-card p-4 border border-secondary border-opacity-50">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Proof: De Morgan's 1st Theorem</div>
+                            <p class="text-secondary text-sm mb-3 font-monospace">(A + B)' = A' · B'</p>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-dark table-bordered border-secondary font-monospace text-center mb-0">
+                                    <tr class="text-primary"><th>A</th><th>B</th><th>A+B</th><th class="bg-primary bg-opacity-25">(A+B)'</th><th>A'</th><th>B'</th><th class="bg-primary bg-opacity-25">A'·B'</th></tr>
+                                    <tr><td>0</td><td>0</td><td>0</td><td class="text-success fw-bold">1</td><td>1</td><td>1</td><td class="text-success fw-bold">1</td></tr>
+                                    <tr><td>0</td><td>1</td><td>1</td><td class="text-success fw-bold">0</td><td>1</td><td>0</td><td class="text-success fw-bold">0</td></tr>
+                                    <tr><td>1</td><td>0</td><td>1</td><td class="text-success fw-bold">0</td><td>0</td><td>1</td><td class="text-success fw-bold">0</td></tr>
+                                    <tr><td>1</td><td>1</td><td>1</td><td class="text-success fw-bold">0</td><td>0</td><td>0</td><td class="text-success fw-bold">0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="glass-card p-4 border border-secondary border-opacity-50 flex-grow-1">
+                            <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Proof: De Morgan's 2nd Theorem</div>
+                            <p class="text-secondary text-sm mb-3 font-monospace">(A · B)' = A' + B'</p>
+                            <div class="table-responsive">
+                                <table class="table table-sm table-dark table-bordered border-secondary font-monospace text-center mb-0">
+                                    <tr class="text-primary"><th>A</th><th>B</th><th>A·B</th><th class="bg-primary bg-opacity-25">(A·B)'</th><th>A'</th><th>B'</th><th class="bg-primary bg-opacity-25">A'+B'</th></tr>
+                                    <tr><td>0</td><td>0</td><td>0</td><td class="text-success fw-bold">1</td><td>1</td><td>1</td><td class="text-success fw-bold">1</td></tr>
+                                    <tr><td>0</td><td>1</td><td>0</td><td class="text-success fw-bold">1</td><td>1</td><td>0</td><td class="text-success fw-bold">1</td></tr>
+                                    <tr><td>1</td><td>0</td><td>0</td><td class="text-success fw-bold">1</td><td>0</td><td>1</td><td class="text-success fw-bold">1</td></tr>
+                                    <tr><td>1</td><td>1</td><td>1</td><td class="text-success fw-bold">0</td><td>0</td><td>0</td><td class="text-success fw-bold">0</td></tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card p-5 text-center border border-primary border-opacity-50">
+                    <div class="badge bg-dark border border-secondary text-light px-3 py-2 mb-3">Interactive Tool</div>
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="text-light mb-0">Boolean Expression Evaluator</h4>
+                        <a href="https://www.dcode.fr/boolean-expressions-calculator" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill"><i class="bi bi-box-arrow-up-right me-1"></i> Open dCode Calculator</a>
+                    </div>
+                    <p class="text-secondary text-start mb-4">Type any boolean expression (e.g., <code>a and (b or c)</code>) to instantly generate its Truth Table using Stanford's logic tool below.</p>
+                    <div class="glass-card p-2 rounded overflow-hidden" style="min-height: 550px; background: rgba(255,255,255,0.95);">
+                        <iframe src="https://web.stanford.edu/class/cs103/tools/truth-table-tool/" width="100%" height="100%" frameborder="0" style="min-height: 530px;"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Truth Tables (Placeholder) -->
+        <section id="truth-tables" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5">
+                <div class="border border-secondary border-opacity-50 p-3 mb-5 rounded">
+                    <h2 class="display-6 fw-bold text-light mb-0">Topic: <span class="text-gradient">Truth Tables</span></h2>
+                </div>
+                <p class="text-secondary lead">Comprehensive truth table concepts coming soon.</p>
+                <button class="btn btn-outline-light nav-btn custom-btn-outline" data-target="logic-gates">Return to Logic Gates</button>
+            </div>
+        </section>
+
+        <!-- About (Placeholder) -->
+        <section id="about" class="page-section fade-in">
+            <div class="glass-card p-5 mb-5 text-center">
+                <h2 class="display-5 fw-bold text-gradient mb-4">About This Platform</h2>
+                <p class="text-secondary lead mx-auto" style="max-width: 600px;">
+                    This Interactive Web-Based Learning Platform was created to make understanding Logic Circuits and Digital Design accessible, beautiful, and engaging.
+                </p>
+                <p class="text-secondary">Designed with HTML5, CSS3, Vanilla JS, and Bootstrap 5.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-footer text-center py-4 mt-auto">
+        <div class="container">
+            <p class="text-secondary mb-0 small">
+                <a href="#" class="text-secondary text-decoration-none hover-primary">References</a> <span class="mx-2">|</span> 
+                <a href="#" class="text-secondary text-decoration-none hover-primary">Credits</a> <span class="mx-2">|</span> 
+                <a href="#" class="text-secondary text-decoration-none hover-primary">Contact</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Floating Action Button -->
+    <button class="fab nav-btn" data-target="about" aria-label="Help / About">
+        <i class="bi bi-question-lg"></i>
+    </button>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
