@@ -70,60 +70,196 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Native Interactive Tools Logic ---
 
-    // 1. Logic Gates Toggle
-    const toggleGateState = (btn) => {
-        const currentState = btn.innerText;
-        const newState = currentState === '0' ? '1' : '0';
-        btn.innerText = newState;
+    // 1. Interactive Logic Gate Playground
+    const playgroundGateType = document.getElementById('playground-gate-type');
+    const playgroundInputA = document.getElementById('playground-input-a');
+    const playgroundInputB = document.getElementById('playground-input-b');
+    const playgroundInputBContainer = document.getElementById('playground-input-b-container');
+    const playgroundOutputY = document.getElementById('playground-output-y');
+
+    const updatePlaygroundOutput = () => {
+        if (!playgroundGateType || !playgroundInputA || !playgroundInputB || !playgroundOutputY) return;
+
+        const gateType = playgroundGateType.value;
+        const a = parseInt(playgroundInputA.innerText);
+        const b = parseInt(playgroundInputB.innerText);
+        let y = 0;
+
+        switch (gateType) {
+            case 'AND': y = a & b; break;
+            case 'OR': y = a | b; break;
+            case 'NOT': y = a === 0 ? 1 : 0; break;
+            case 'NAND': y = !(a & b) ? 1 : 0; break;
+            case 'NOR': y = !(a | b) ? 1 : 0; break;
+            case 'XOR': y = a ^ b; break;
+            case 'XNOR': y = !(a ^ b) ? 1 : 0; break;
+        }
+
+        playgroundOutputY.innerText = y;
         
-        // Update styling
-        if (newState === '1') {
+        if (y === 1) {
+            playgroundOutputY.classList.remove('text-secondary', 'border-secondary');
+            playgroundOutputY.classList.add('text-success', 'border-success', 'shadow', 'shadow-success');
+        } else {
+            playgroundOutputY.classList.remove('text-success', 'border-success', 'shadow', 'shadow-success');
+            playgroundOutputY.classList.add('text-secondary', 'border-secondary');
+        }
+    };
+
+    const togglePlaygroundInput = (btn) => {
+        const current = btn.innerText;
+        const next = current === '0' ? '1' : '0';
+        btn.innerText = next;
+        
+        if (next === '1') {
             btn.classList.remove('btn-outline-secondary');
             btn.classList.add('btn-primary');
         } else {
             btn.classList.remove('btn-primary');
             btn.classList.add('btn-outline-secondary');
         }
+        updatePlaygroundOutput();
     };
 
-    const updateGateOutput = (gateType) => {
-        const outElem = document.getElementById(`${gateType}-out`);
-        let result = 0;
+    if (playgroundInputA) {
+        playgroundInputA.addEventListener('click', () => togglePlaygroundInput(playgroundInputA));
+    }
+    if (playgroundInputB) {
+        playgroundInputB.addEventListener('click', () => togglePlaygroundInput(playgroundInputB));
+    }
+    if (playgroundGateType) {
+        playgroundGateType.addEventListener('change', () => {
+            if (playgroundGateType.value === 'NOT') {
+                playgroundInputBContainer.style.display = 'none';
+            } else {
+                playgroundInputBContainer.style.display = 'flex';
+            }
+            updatePlaygroundOutput();
+        });
+    }
 
-        if (gateType === 'and') {
-            const in1 = parseInt(document.getElementById('and-in-1').innerText);
-            const in2 = parseInt(document.getElementById('and-in-2').innerText);
-            result = in1 & in2;
-        } else if (gateType === 'or') {
-            const in1 = parseInt(document.getElementById('or-in-1').innerText);
-            const in2 = parseInt(document.getElementById('or-in-2').innerText);
-            result = in1 | in2;
-        } else if (gateType === 'not') {
-            const in1 = parseInt(document.getElementById('not-in').innerText);
-            result = in1 === 1 ? 0 : 1;
-        }
+    // Initialize state
+    updatePlaygroundOutput();
 
-        outElem.innerText = result;
+    // 1b. Interactive Truth Table Explorer
+    const ttInputA = document.getElementById('tt-input-a');
+    const ttInputB = document.getElementById('tt-input-b');
+    const ttResAnd = document.getElementById('tt-res-and');
+    const ttResOr = document.getElementById('tt-res-or');
+    const ttResNot = document.getElementById('tt-res-not');
+    const ttResNand = document.getElementById('tt-res-nand');
+    const ttResXor = document.getElementById('tt-res-xor');
+
+    const updateTruthTableExplorer = () => {
+        if (!ttInputA || !ttInputB) return;
         
-        // Style output
-        if (result === 1) {
-            outElem.classList.remove('text-secondary');
-            outElem.classList.add('text-success');
-        } else {
-            outElem.classList.remove('text-success');
-            outElem.classList.add('text-secondary');
-        }
+        const a = parseInt(ttInputA.innerText);
+        const b = parseInt(ttInputB.innerText);
+        
+        const andRes = a & b;
+        const orRes = a | b;
+        const notRes = a === 0 ? 1 : 0;
+        const nandRes = !(a & b) ? 1 : 0;
+        const xorRes = a ^ b;
+
+        const updateCell = (elem, val) => {
+            if (!elem) return;
+            elem.innerText = val;
+            if (val === 1) {
+                elem.classList.remove('text-secondary');
+                elem.classList.add('text-success', 'fw-bold');
+            } else {
+                elem.classList.remove('text-success', 'fw-bold');
+                elem.classList.add('text-secondary');
+            }
+        };
+
+        updateCell(ttResAnd, andRes);
+        updateCell(ttResOr, orRes);
+        updateCell(ttResNot, notRes);
+        updateCell(ttResNand, nandRes);
+        updateCell(ttResXor, xorRes);
     };
 
-    // Attach listeners for Logic Gates
-    document.querySelectorAll('.gate-input').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            toggleGateState(e.target);
-            const gateId = e.target.id;
-            const gateType = gateId.split('-')[0]; // 'and', 'or', 'not'
-            updateGateOutput(gateType);
+    const toggleTtInput = (btn) => {
+        const next = btn.innerText === '0' ? '1' : '0';
+        btn.innerText = next;
+        if (next === '1') {
+            btn.classList.remove('btn-outline-secondary');
+            btn.classList.add('btn-primary');
+        } else {
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-outline-secondary');
+        }
+        updateTruthTableExplorer();
+    };
+
+    if (ttInputA) {
+        ttInputA.addEventListener('click', () => toggleTtInput(ttInputA));
+    }
+    if (ttInputB) {
+        ttInputB.addEventListener('click', () => toggleTtInput(ttInputB));
+    }
+
+    updateTruthTableExplorer();
+
+    // 1c. Interactive 2-Variable K-Map
+    const kmapCells = document.querySelectorAll('.kmap-cell');
+    const kmap2vExpr = document.getElementById('kmap-2v-expr');
+
+    const updateKmap2v = () => {
+        if (!kmap2vExpr) return;
+        
+        let state = 0;
+        kmapCells.forEach((cell, i) => {
+            if (cell.innerText === '1') {
+                state |= (1 << (3 - i));
+            }
+        });
+        
+        let expr = "0";
+        switch (state) {
+            case 0: expr = "0"; break;
+            case 1: expr = "A · B"; break;
+            case 2: expr = "A · B'"; break;
+            case 3: expr = "A"; break;
+            case 4: expr = "A' · B"; break;
+            case 5: expr = "B"; break;
+            case 6: expr = "A ⊕ B"; break;
+            case 7: expr = "A + B"; break;
+            case 8: expr = "A' · B'"; break;
+            case 9: expr = "(A ⊕ B)'"; break;
+            case 10: expr = "B'"; break;
+            case 11: expr = "A + B'"; break;
+            case 12: expr = "A'"; break;
+            case 13: expr = "A' + B"; break;
+            case 14: expr = "A' + B'"; break;
+            case 15: expr = "1"; break;
+        }
+
+        kmap2vExpr.innerText = expr;
+    };
+
+    kmapCells.forEach(cell => {
+        cell.addEventListener('click', (e) => {
+            const btn = e.target;
+            const next = btn.innerText === '0' ? '1' : '0';
+            btn.innerText = next;
+            
+            if (next === '1') {
+                btn.classList.remove('btn-outline-secondary', 'text-secondary');
+                btn.classList.add('bg-primary', 'text-light', 'fw-bold');
+            } else {
+                btn.classList.remove('bg-primary', 'text-light', 'fw-bold');
+                btn.classList.add('btn-outline-secondary');
+            }
+            updateKmap2v();
         });
     });
+
+    if (kmapCells.length > 0) {
+        updateKmap2v();
+    }
 
     // 2. Number System Converter
     const decInput = document.getElementById('dec-input');
@@ -136,14 +272,27 @@ document.addEventListener('DOMContentLoaded', () => {
             decInput.value = ''; binInput.value = ''; hexInput.value = ''; octInput.value = '';
             return;
         }
+
+        // Validate based on base
+        let isValid = false;
+        switch(base) {
+            case 10: isValid = /^[0-9]+$/.test(value); break;
+            case 2: isValid = /^[01]+$/.test(value); break;
+            case 16: isValid = /^[0-9a-fA-F]+$/.test(value); break;
+            case 8: isValid = /^[0-7]+$/.test(value); break;
+        }
+
+        if (!isValid) {
+            return; // Ignore invalid keystrokes
+        }
         
         let decimalValue = parseInt(value, base);
-        if (isNaN(decimalValue)) return; // Don't crash on invalid input, just stop converting
+        if (isNaN(decimalValue)) return;
 
-        if (base !== 10) decInput.value = decimalValue.toString(10);
-        if (base !== 2) binInput.value = decimalValue.toString(2);
-        if (base !== 16) hexInput.value = decimalValue.toString(16).toUpperCase();
-        if (base !== 8) octInput.value = decimalValue.toString(8);
+        if (base !== 10 && decInput) decInput.value = decimalValue.toString(10);
+        if (base !== 2 && binInput) binInput.value = decimalValue.toString(2);
+        if (base !== 16 && hexInput) hexInput.value = decimalValue.toString(16).toUpperCase();
+        if (base !== 8 && octInput) octInput.value = decimalValue.toString(8);
     };
 
     if (decInput) { // Ensure elements exist before adding listeners
